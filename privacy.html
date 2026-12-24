@@ -301,12 +301,12 @@
 
         <div class="meta">
             <p><strong>Effective Date:</strong> March 30, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> December 24, 2026</p>
-            <p>This page describes version 2.0 of GunaFood. Versions 1.x send more data. See <a href="#older-versions">Older Versions</a>.</p>
+            <p>This page describes version 2.0 of GunaFood. Versions 1.x send different data, including the text of your searches. See <a href="#older-versions">Older Versions</a>.</p>
         </div>
 
         <div class="intro">
             <p>Hi there! We built GunaFood to help you explore the ancient wisdom of Ayurvedic food classification &mdash; Sattvic, Rajasic, and Tamasic. We believe privacy is a fundamental right. This page says what data the app sends, where the data goes, and how long it is kept.</p>
-            <p><strong>The short version: the app sends usage data, session recordings and crash reports to two companies that process them for us, PostHog and Sentry. The text you type into search is not sent. Your favorites, recent searches and quiz answers are saved on your device. The app does not ask for your name or email, and we will never sell your data.</strong></p>
+            <p><strong>The short version: the app sends usage data, session recordings and crash reports to two companies that process them for us, PostHog and Sentry. From version 2.0, usage data does not hold the text you type into search, but a recording can show it. Versions 1.x send that text. Your favorites, recent searches and quiz answers are saved on your device. The app does not ask for your name or email, and we will never sell your data.</strong></p>
             <p>The developer of GunaFood is Gowtham Kethineedi. On this page, &ldquo;we&rdquo; and &ldquo;us&rdquo; mean the developer.</p>
         </div>
 
@@ -318,10 +318,10 @@
         <ul>
             <li><strong>Screens</strong> &mdash; the screens you open, and which food, guide, guna or season a screen shows</li>
             <li><strong>Foods</strong> &mdash; the foods you open, the search result you tap, and the foods you add to or remove from your favorites</li>
-            <li><strong>Searches</strong> &mdash; how many characters you typed, how many results you got, and whether the text has letters from a script other than Latin. The text itself is not sent.</li>
+            <li><strong>Searches</strong> &mdash; how many characters you typed, how many results you got, and whether the text has letters from a script other than Latin. The event does not hold the text itself.</li>
             <li><strong>Eating guides</strong> &mdash; the guide you open, sent as <code>context_id</code> with a value such as <code>pre_workout</code>, <code>high_stress</code>, <code>illness_recovery</code> or <code>spiritual_retreat</code></li>
             <li><strong>Lessons</strong> &mdash; the guna or season you read about</li>
-            <li><strong>Welcome steps and quiz</strong> &mdash; the step you finish or skip, and your quiz result. Your quiz answers and the intention you choose are not sent.</li>
+            <li><strong>Welcome steps and quiz</strong> &mdash; the step you finish or skip, and your quiz result. These events do not hold your quiz answers or the intention you choose.</li>
             <li><strong>App activity</strong> &mdash; when the app is installed, updated, opened, or moved to the background</li>
         </ul>
         <p>With each event, PostHog also receives:</p>
@@ -336,7 +336,7 @@
         <p><strong>Some of this data can relate to your health or spiritual practice:</strong> the foods and guides you open, and your quiz result. For example, one guide is about recovery from illness and one is about a spiritual retreat. The quiz asks how you feel after a big meal: your answers are saved on your device, and your result is sent.</p>
 
         <h3>Session Replay (PostHog)</h3>
-        <p>The app can record a visit, so that we can see where a screen misbehaves or where a step is not clear. A recording shows the app&rsquo;s screens, your taps, and the moves between screens. The app is set to cover typed text and images before a recording is sent. Other text on a screen, such as the name of a food, can be in the recording. Nothing outside the GunaFood app is recorded. A recording has the same random identifier as your usage data, and PostHog keeps it for 30 days.</p>
+        <p>The app can record a visit, so that we can see where a screen misbehaves or where a step is not clear. A recording shows the app&rsquo;s screens, your taps, and the moves between screens. The app is set to cover typed text and images before a recording is sent. Other text on a screen can be in the recording: the name of a food, the quiz answers and intentions that you choose from, your favorites and recent searches, and the text of a search that finds nothing. So a recording can show things that usage data does not hold. Nothing outside the GunaFood app is recorded. A recording has the same random identifier as your usage data, and PostHog keeps it for 30 days.</p>
 
         <h3>Crash Reports (Sentry)</h3>
         <p>Nobody likes crashes, and Sentry helps us fix them quickly. When the app crashes or meets an error, it sends Sentry a report with:</p>
@@ -355,6 +355,7 @@
 
         <div class="card device-data-card">
             <p>The app saves these on your device:</p>
+            <p>Where this list says that something is not sent, it means in usage data and crash reports. A session recording can show what is on a screen.</p>
             <ul>
                 <li><strong>Favorite foods</strong> &mdash; the list itself is not sent. Usage data tells PostHog when you add or remove a food, as described above.</li>
                 <li><strong>Recent searches</strong> &mdash; the names of the foods that you opened from search. The list itself is not sent. Usage data tells PostHog when you open a food.</li>
@@ -368,21 +369,23 @@
         <!-- HOW LONG DATA IS KEPT -->
         <h2>How Long Data Is Kept</h2>
         <ul>
-            <li><strong>Usage data:</strong> PostHog keeps an event for 12 months, and then deletes it at a monthly cleanup. A deleted event stays in PostHog&rsquo;s backups for about two weeks more.</li>
+            <li><strong>Usage data:</strong> PostHog keeps an event for 12 months. After that, a monthly cleanup deletes it, which can take up to about two months more. A deleted event stays in PostHog&rsquo;s backups for about two weeks after that.</li>
             <li><strong>Crash reports:</strong> Sentry keeps a report for up to 90 days</li>
             <li><strong>Data on your device:</strong> until you clear the app&rsquo;s data or delete the app</li>
-            <li><strong>Emails that ask us to delete data:</strong> we use your email address and message only to handle that request. We delete them, and our note of the request, after 90 days.</li>
+            <li><strong>Emails that ask us to delete data:</strong> we use your email address and message only to handle that request. We delete them, and our note of the request, 90 days after we finish the request.</li>
         </ul>
 
         <!-- OLDER VERSIONS -->
         <section id="older-versions" class="card">
             <h2>Older Versions (1.x)</h2>
-            <p>Like version 2.0, version 1.0 sends the foods, guides and lessons you open, the favorites you add or remove, your quiz result, your IP address and crash reports. It also sends:</p>
+            <p>Like version 2.0, version 1.0 sends the foods, guides and lessons you open, the favorites you add or remove, the welcome steps you finish or skip, your quiz result, when you open or leave the app, the app version, a random identifier, the size of your screen, your IP address with an approximate location, and crash reports. It also sends:</p>
             <ul>
                 <li><strong>The search terms you type.</strong> They could include information about you, such as a health condition or a name.</li>
                 <li><strong>Your reason for using the app,</strong> which you choose when you first open it. It can relate to spiritual practice.</li>
+                <li><strong>A short record of each visit to Sentry,</strong> also when nothing goes wrong: when the visit started and how long it was, the app version, the random identifier that Sentry makes, and whether the app had an error or crashed</li>
                 <li><strong>Timing data to Sentry,</strong> for some visits, about how fast the app works</li>
             </ul>
+            <p>Version 2.0 sends PostHog some data that version 1.0 does not send: each screen you open, the maker and model of your device and its operating system version, your language and time zone, and when the app is installed or updated.</p>
             <p>Version 1.0 still sends the search terms and the reason to PostHog. Since November 1, 2026, our PostHog project removes both when they arrive, so they are not stored. What arrived before that date is kept with its event until the event is deleted. You can ask us to delete it earlier (see &ldquo;Your Rights&rdquo;).</p>
             <p>Update to version 2.0 to stop sending the search terms and the reason. Version 2.0 needs iOS 16.4 or later on an iPhone or iPad.</p>
             <p>Test versions 1.1.0 to 1.3.0 could also record the app&rsquo;s screens. They were for testers and were not released in the stores. PostHog keeps a recording for 30 days, and none of theirs is left.</p>
@@ -466,7 +469,7 @@
         <p>Depending on where you live, you may have rights regarding your data under laws like GDPR, CCPA, or similar regulations. Here is how they apply to GunaFood:</p>
         <ul>
             <li><strong>On-device data:</strong> You can remove this at any time by clearing the app&rsquo;s data or deleting the app. A backup of your device can still hold a copy.</li>
-            <li><strong>Usage data:</strong> You can ask us to delete the data from your device by emailing <a href="mailto:gunafood9@gmail.com">gunafood9@gmail.com</a>. The data has a random identifier and not your name, so please tell us your platform (iOS or Android), your device model, your country and city, and roughly when you used the app. If these details fit more than one device, we will ask for one more, such as a food that you opened, so that we do not delete another person&rsquo;s data. We will delete the matching records from PostHog and confirm once done. PostHog deletes in batches, so this can take more than a week.</li>
+            <li><strong>Usage data:</strong> You can ask us to delete the data from your device by emailing <a href="mailto:gunafood9@gmail.com">gunafood9@gmail.com</a>. The data has a random identifier and not your name, so please tell us your platform (iOS or Android), your country and city, the days on which you used the app, as well as you remember, and one food that you opened. If you have version 2.0, tell us your device model too. If these details fit more than one device, we will ask for one more, so that we do not delete another person&rsquo;s data. We will delete the matching records from PostHog and confirm once done. PostHog deletes in batches, so this can take more than a week.</li>
             <li><strong>Crash reports:</strong> A crash report does not have the identifier that PostHog receives, and the app adds no name or email address to it. So we cannot find your reports when you ask us. Sentry deletes each report after 90 days at most.</li>
             <li><strong>Future account data:</strong> When accounts are introduced, you will be able to request access to, correction of, or deletion of your account data</li>
         </ul>
