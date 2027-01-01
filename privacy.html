@@ -323,6 +323,7 @@
             <li><strong>Lessons</strong> &mdash; the guna or season you read about</li>
             <li><strong>Welcome steps and quiz</strong> &mdash; the step you finish or skip, and your quiz result. These events do not hold your quiz answers or the intention you choose.</li>
             <li><strong>App activity</strong> &mdash; when the app is installed, updated, opened, or moved to the background</li>
+            <li><strong>Saved data check</strong> &mdash; when the app loads what is saved on your device: which part it loaded, whether that worked, and how many fields it has. The event does not hold the saved data itself.</li>
         </ul>
         <p>With each event, PostHog also receives:</p>
         <ul>
@@ -341,7 +342,7 @@
             <li><strong>The device and its state</strong> &mdash; such as maker, model, operating system version, language, time zone, memory, storage, battery level and type of connection</li>
             <li><strong>The app version</strong></li>
             <li><strong>The last steps before the error</strong> &mdash; your taps (by the name of the part of the app, not the text on the screen), and when the app came to the front or left it</li>
-            <li>For some crashes, a <strong>random identifier</strong> that Sentry makes for this install. It is not the identifier that PostHog receives.</li>
+            <li>For some crashes, an <strong>identifier of this install or device</strong>: a random one that Sentry makes or, on iPhone and iPad, a code that Sentry calculates from the ID that Apple gives your device for our apps. We have set Sentry to remove these before it stores the report. Neither is the identifier that PostHog receives.</li>
         </ul>
         <p>The app also sends Sentry a short report if it cannot read or save your data, and one on the first start of each new version. The first names the part that failed and holds none of the content.</p>
         <p>Crash reports are pseudonymous too. The app does not add your search text, your favorites or your quiz answers to a report, and it tells Sentry not to add your IP address.</p>
@@ -350,7 +351,7 @@
         <h2>How to Turn This Off</h2>
         <p>From version 2.0, Profile has the switch &ldquo;Share usage data&rdquo;. It covers usage data and crash reports.</p>
         <ul>
-            <li>Before the app sends usage data for the first time, Home shows this line: &ldquo;GunaFood collects usage data. You can turn this off in Profile.&rdquo; A crash or error report can go out before that line shows.</li>
+            <li>Before the app sends usage data for the first time, the welcome screen or Home shows this line: &ldquo;GunaFood collects usage data. You can turn this off in Profile.&rdquo; A crash or error report can go out before that line shows.</li>
             <li>When you turn the switch off, the app stops at once. Usage data that waits on your device is dropped. An event or a crash report made before the change may still arrive.</li>
             <li>What we received before stays with PostHog and Sentry until it is deleted. See &ldquo;How Long Data Is Kept&rdquo; and &ldquo;Your Rights&rdquo;.</li>
             <li>When you turn the switch on again, sending starts after you close the app and open it again.</li>
@@ -392,7 +393,7 @@
                 <li><strong>A short record of each visit to Sentry,</strong> also when nothing goes wrong: when the visit started and how long it was, the app version, the random identifier that Sentry makes, and whether the app had an error or crashed</li>
                 <li><strong>Timing data to Sentry,</strong> for some visits, about how fast the app works</li>
             </ul>
-            <p>Version 2.0 sends PostHog some data that version 1.0 does not send: each screen you open, the maker and model of your device and its operating system version, and when the app is installed or updated.</p>
+            <p>Version 2.0 sends PostHog some data that version 1.0 does not send: each screen you open, the maker and model of your device and its operating system version, when the app is installed or updated, and the saved data check.</p>
             <p>Version 1.0 has no switch for usage data and crash reports. To stop them, update to version 2.0 and turn them off in Profile, or delete the app.</p>
             <p>Version 1.0 still sends the search terms and the reason to PostHog. Since November 1, 2026, our PostHog project removes both when they arrive, so they are not stored. What arrived before that date is kept with its event until the event is deleted. You can ask us to delete it earlier (see &ldquo;Your Rights&rdquo;).</p>
             <p>Update to version 2.0 to stop sending the search terms, the reason and the guide. Version 2.0 needs iOS 16.4 or later on an iPhone or iPad.</p>
@@ -416,12 +417,12 @@
                 <tr>
                     <td><strong>PostHog</strong></td>
                     <td>Usage analytics</td>
-                    <td>Screens, foods and lessons you open; that you open a guide; favorites you add or remove; search length and number of results; welcome steps and quiz result; app activity; random identifier; device, operating system and app version; IP address (removed before an event is stored) and approximate location</td>
+                    <td>Screens, foods and lessons you open; that you open a guide; favorites you add or remove; search length and number of results; welcome steps and quiz result; app activity; saved data check; random identifier; device, operating system and app version; IP address (removed before an event is stored) and approximate location</td>
                 </tr>
                 <tr>
                     <td><strong>Sentry</strong></td>
                     <td>Crash &amp; error reporting</td>
-                    <td>Error details and stack traces; device and its state; operating system and app version; last steps before the error; for some crashes, a random identifier of the install</td>
+                    <td>Error details and stack traces; device and its state; operating system and app version; last steps before the error; for some crashes, an identifier of the install or device (Sentry is set to remove it before it stores a report)</td>
                 </tr>
             </tbody>
         </table>
